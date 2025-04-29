@@ -1,0 +1,37 @@
+.navContent{
+    display: flex;
+    font-weight: 600;
+    justify-content: center;
+    align-items: center;
+
+    .ulContent{
+        display: flex;
+        
+        li{
+            list-style-type: none;
+            margin: 10px;
+            cursor: pointer;
+
+            .NavigationContent{
+                display: flex;
+                align-items: center;
+                justify-content: space-around;
+                margin: 10px;
+                transition: color 0.3s ease-in-out;
+            }
+
+            .NavigationContent:hover{
+                color: red;
+                
+            }
+        }
+            
+    }
+}
+
+.navLine{
+    margin-left: 410px;
+    width: 700PX;
+    height: 2px;
+    background-color: red;
+}

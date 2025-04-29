@@ -1,0 +1,30 @@
+.titleDescription{
+        display: flex;
+        margin-top: 100px;
+        font-weight: 700;
+        font-size: 30px;
+        padding-right: 10px;
+        margin-left: 100px;
+        h3{
+            font-size: 20px;
+            padding-top: 10px;
+            padding-left: 10px;
+            color: red;
+        }  
+}
+.Content{
+    display: flex;
+    p{
+        margin-top: 50px;
+        margin-left: 100px;
+        width: 600px;
+        height: 600px;
+        text-align: start;
+        /* text-justify: ; */
+    }
+    .MapSection{
+        display: flex;
+        margin-left: 100px;
+    }
+}
+

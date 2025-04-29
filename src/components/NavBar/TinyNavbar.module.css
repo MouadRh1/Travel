@@ -1,0 +1,76 @@
+  .tinyNavbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgb(12, 21, 67);
+    padding: 5px 20px; /* Smaller padding for a tinier navbar */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000; /* Ensure it's above other content */
+    height: 40px; /* Smaller height for a tinier navbar */
+  }
+  
+  /* Phone Number (Left) */
+  .phoneInfo {
+    /* flex: 1; */
+    display: flex;
+    align-items: right;
+    gap: 8px; /* Space between icon and phone number */
+  }
+  
+  .phoneInfo p {
+    color: #fff;
+    font-size: 14px;
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    /* font-family: 'Arial', sans-serif; */
+    font-weight: 540;
+  }
+  
+  .phoneIcon {
+    color: #34e0a1; /* Green color for the phone icon */
+    font-size: 14.5px; /* Adjust icon size as needed */
+  }
+  
+  /* Logos (Center) */
+  .logos {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px; /* Space between logos */
+  }
+  
+  .logo {
+    height: 23px; /* Smaller logos */
+    width: auto;
+  }
+  
+  /* Language Button (Right) */
+  .languageButton {
+    background-color: rgb(10, 18, 56); /* Dark blue background */
+    border: 2px solid #fff; /* White border */
+    color: #fff; /* White text */
+    padding: 5px; /* Slightly larger padding */
+    cursor: pointer;
+    margin: 15px;
+    font-size: 12px; /* Slightly larger font size */
+    font-weight: 600; /* Bold text */
+    border-radius: 20px; /* Rounded corners */
+    transition: all 0.3s ease; /* Smooth transition for hover effects */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px; /* Space between icon and text (if you add an icon) */
+    font-family: 'Roboto', sans-serif;
+  }
+  
+  .languageButton:hover {
+    background-color: #fff; /* White background on hover */
+    color: rgb(10, 18, 56); /* Dark blue text on hover */
+    border-color: rgb(10, 18, 56); /* Dark blue border on hover */
+  }
+  
+  

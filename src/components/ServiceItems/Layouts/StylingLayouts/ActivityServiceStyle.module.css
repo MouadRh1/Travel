@@ -1,0 +1,203 @@
+.MainContent {
+    padding: 20px;
+    
+    span {
+        display: flex;
+        padding: 20px 0;
+        flex-wrap: wrap;
+        
+        h1 {
+            font-weight: 700;
+            font-size: 24px;
+            padding-right: 10px;
+        }
+        
+        h3 {
+            font-size: 18px;
+            padding-top: 5px;
+            color: red;
+        }
+    }
+
+    .ServiceContent {
+        display: block;
+        
+        .ArticleDetails {
+            display: flex;
+            flex-direction: column;
+            background-color: #88705E;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            overflow: hidden;
+            
+            .pictursContent {
+                display: flex;
+                flex-direction: column;
+                
+                .MainImg {
+                    img {
+                        border: 4px solid white;
+                        border-radius: 20px 20px 0 0;
+                        width: 100%;
+                        height: auto;
+                    }
+                    width: 100%;
+                    height: auto;
+                    margin: 0;
+                    padding: 10px;
+                    box-sizing: border-box;
+                }
+                
+                .SecImg {
+                    display: flex;
+                    flex-direction: row;
+                    width: 100%;
+                    height: auto;
+                    margin: 0;
+                    padding: 0 10px 10px 10px;
+                    box-sizing: border-box;
+                    
+                    img {
+                        width: 50%;
+                        height: auto;
+                        border: 4px solid white;
+                        border-top: none;
+                        
+                        &:first-child {
+                            border-right: 2px solid white;
+                            border-radius: 0 0 0 20px;
+                        }
+                        
+                        &:last-child {
+                            border-left: 2px solid white;
+                            border-radius: 0 0 20px 0;
+                        }
+                    }
+                }
+            }
+        }
+        
+        .PriceSection {
+            background-color: rgb(166, 3, 3);
+            padding: 10px 20px;
+            width: auto;
+            max-width: 240px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            text-align: center;
+            margin: 0 auto;
+            
+            h2 {
+                font-size: 22px;
+                color: #88705E;
+            }
+        }
+    }
+}
+
+/* Medium screens (tablets) */
+@media (min-width: 768px) {
+    .MainContent {
+        padding: 40px;
+        
+        span {
+            padding: 40px 0;
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            h3 {
+                font-size: 20px;
+                padding-top: 8px;
+            }
+        }
+
+        .ServiceContent {
+            .ArticleDetails {
+                flex-direction: row;
+                height: auto;
+                
+                .pictursContent {
+                    flex-direction: row;
+                    width: 60%;
+                    
+                    .MainImg {
+                        width: 60%;
+                        margin: 20px 0 20px 20px;
+                        padding: 0;
+                        
+                        img {
+                            border-radius: 20px 0 0 20px;
+                        }
+                    }
+                    
+                    .SecImg {
+                        flex-direction: column;
+                        width: 40%;
+                        margin: 20px 20px 20px 0;
+                        padding: 0;
+                        
+                        img {
+                            width: 100%;
+                            height: 50%;
+                            
+                            &:first-child {
+                                border-right: 4px solid white;
+                                border-bottom: 2px solid white;
+                                border-radius: 0 20px 0 0;
+                            }
+                            
+                            &:last-child {
+                                border-left: 4px solid white;
+                                border-top: 2px solid white;
+                                border-radius: 0 0 20px 0;
+                            }
+                        }
+                    }
+                }
+            }
+            
+            .PriceSection {
+                margin-left: auto;
+                margin-right: 20px;
+                border-bottom-right-radius: 0;
+            }
+        }
+    }
+}
+
+/* Large screens (desktops) */
+@media (min-width: 1024px) {
+    .MainContent {
+        max-width: 1200px;
+        margin: 0 auto;
+        
+        .ServiceContent {
+            .ArticleDetails {
+                .pictursContent {
+                    .MainImg {
+                        width: 650px;
+                        height: 650px;
+                        margin: 50px 0 50px 50px;
+                    }
+                    
+                    .SecImg {
+                        width: 319px;
+                        height: 650px;
+                        margin: 50px 50px 50px 0;
+                    }
+                }
+            }
+            
+            .PriceSection {
+                margin-left: calc(100% - 300px);
+                width: 240px;
+            }
+        }
+    }
+}

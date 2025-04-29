@@ -1,0 +1,366 @@
+/* styles généraux */
+.navbar {
+  position: fixed;
+  top: 45px;
+  width: 100%;
+  transition: background-color 0.3s ease;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 2rem;
+}
+
+/* gestion du scroll */
+.transparent {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.visible {
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* logo */
+.logo img {
+  height: 40px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.logo img:hover {
+  transform: scale(1.1);
+}
+
+/* barre de recherche */
+.searchBar {
+  display: flex;
+  align-items: center;
+  background: #f3f3f3;
+  border-radius: 8px;
+  padding: 8px;
+  width: 350px;
+}
+
+.searchIcon {
+  color: black;
+  font-size: 18px;
+}
+
+.searchInput {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding-left: 8px;
+  width: 100%;
+  font-size: 14px;
+  color: #333;
+}
+
+/* liens de navigation */
+.navLinks {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.navItem {
+  position: relative;
+  color: inherit; /* garde le blanc ou noir dynamiquement */
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center; 
+  gap: 10px;
+  margin: 0 1rem;
+  padding: 0.5rem 0;
+  transition: color 0.3s ease;
+}
+
+/* soulignement animé */
+.navItem::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: #e63946;
+  transition: width 0.3s ease;
+}
+.arrowIcon {
+  margin-left: 6px;
+  transition: transform 0.4s ease;
+  display: inline-block;
+}
+
+/* hover et active : navItem + flèche à l'intérieur */
+.navItem:hover,
+.navItem.active {
+  color: #e63946;
+}
+
+.navItem:hover .arrowIcon,
+.navItem.active .arrowIcon {
+  color: #e63946;
+}
+
+/* animation after */
+.navItem:hover::after,
+.navItem.active::after {
+  transform: rotate(360deg);
+  width: 100%;
+}
+
+.whiteText {
+  color: rgb(26, 26, 26);
+}
+
+.blackText {
+  color: black;
+}
+.cartIcon {
+  position: relative;
+  cursor: pointer;
+  margin-left: 1rem;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+.cartIcon:hover {
+  color: #e63946;
+}
+
+.cartCount {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background-color: #e63946;
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+/* boutons mobiles */
+.mobileButtons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menuButton {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: black;
+}
+.menuButton:hover{
+  color: red;
+}
+
+/* menu mobile */
+/* menu mobile */
+.mobileMenu {
+  position: fixed;
+  top: 70px; /* au lieu de 20vh */
+  left: 0;
+  width: 100%;
+  height: 100vh; /* pour couvrir toute la page */
+  background-color: rgba(255, 255, 255, 1); /* léger effet transparent */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* justify-content: center; */
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.menuOpen {
+  transform: translateY(0);
+}
+
+.menuClosed {
+  transform: translateY(100%);
+}
+
+.closeButton {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  margin-right: 1rem;
+}
+
+/* Liens Mobile - Style Moderne */
+.mobileNavLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center; /* Centrer les liens */
+  padding: 20px;
+  width: 100%;
+  position: relative;
+}
+
+.mobileNavLinks .navItem {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+  text-decoration: none;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+  border-radius: 8px;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  text-align: center;
+}
+
+.mobileNavLinks .navItem:hover {
+  background: linear-gradient(135deg, #1e293b, #64748b);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 4px 6px 15px rgba(0, 0, 0, 0.2);
+}
+/* dropdown général pour desktop */
+/* Dropdown Desktop - Style Premium */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdownContent {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  width: 240px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 15px 30px rgba(249, 115, 22, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 100;
+  padding: 10px 0;
+  border: none;
+  overflow: hidden;
+}
+
+.dropdownContent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f97316, #f59e0b);
+}
+
+.dropdown:hover .dropdownContent {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  padding: 12px 24px;
+  color: #4b5563;
+  font-size: 15px;
+  transition: all 0.3s;
+  position: relative;
+  background: white;
+}
+
+.dropdownItem:hover {
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.05), rgba(245, 158, 11, 0.05));
+  color: #111827;
+  padding-left: 28px;
+}
+
+.dropdownItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, #f97316, #f59e0b);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s ease-out;
+}
+
+.dropdownItem:hover::before {
+  transform: scaleY(1);
+}
+
+/* Mobile Dropdown */
+.mobileDropdown {
+  width: 100%;
+  margin: 8px 0;
+}
+
+.dropdownHeader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  background: white;
+  border-radius: 8px;
+}
+
+.arrowIcon {
+  transition: transform 0.3s ease;
+}
+
+.rotate {
+  transform: rotate(180deg);
+}
+
+.mobileDropdownContent {
+  padding: 8px 0 8px 16px;
+}
+
+.mobileDropdownContent a {
+  display: block;
+  padding: 10px 0;
+  color: #555;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.mobileDropdownContent a:hover {
+  color: #e63946;
+}
+/* responsive */
+@media (min-width: 768px) {
+  .desktopOnly {
+    display: flex !important;
+  }
+  .mobileButtons,
+  .mobileMenu {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .desktopOnly {
+    display: none !important;
+  }
+  .navbar {
+    padding: 5px 10px;
+  }
+}
