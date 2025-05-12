@@ -104,21 +104,8 @@ const TinyNavbar = ({ selectedCurrency, setSelectedCurrency }) => {
               <option value="EUR">EUR (€)</option>
               <option value="GBP">GBP (£)</option>
             </select>
-            
           </div>
         </div>
-        {/* Language Button (Right) */}
-        <button
-          className={styles.languageButton}
-          onClick={() =>
-            i18n.changeLanguage(
-              i18n.language === "english" ? "francais" : "english"
-            )
-          }
-        >
-          <FaGlobe /> {/* Globe icon */}
-          {i18n.language === "english" ? "FRANCAIS" : "ENGLISH"}
-        </button>
       </div>
     </div>
   );

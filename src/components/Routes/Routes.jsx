@@ -9,6 +9,8 @@ import ScrollToTop from "../ScrollToTop";
 import ContactPage from "../Home/Contact";
 import CircuitAgadir from "../Home/CircuitAgadir";
 import Excursion from "../Home/Excursion";
+// import PaymentForm from "../util/PaiementPage";
+import PaiementPage from "../util/PaiementPage";
 
 // Lazy loaded components
 const Home = lazy(() => import("../Home/Home"));
@@ -40,10 +42,15 @@ export default function RoutesPage() {
               path="/excursion"
               element={<Excursion selectedCurrency={selectedCurrency} />}
             />
+            <Route path="/paiement" element={<PaiementPage/>} />
 
             <Route path="circuit-agadir" element={<CircuitAgadir />} />
-            <Route path="/service/:title" element={<ServiceDetails />} />
-            <Route path="/circuit/service/:title" element={<ServiceDetails />} />
+            <Route path="/service/:title" element={<ServiceDetails />} />\
+            <Route path="/contact" element={<ContactPage/>}/>
+            <Route
+              path="/circuit/service/:title"
+              element={<ServiceDetails />}
+            />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

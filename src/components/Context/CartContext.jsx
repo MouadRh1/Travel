@@ -15,14 +15,21 @@ export const CartProvider = ({ children }) => {
 
   // Supprimer un élément du panier
   const removeFromCart = (id) => {
-    // console.log("Panier actuel avant suppression : ", cartItems);
-    // console.log("Suppression de l'élément avec ID :", id);
     setCartItems((prevItems) => {
-      // prevItems.forEach((item) => {
-      //   console.log("Comparaison :", item.ID, "==", id, "=>", item.ID === id);
-      // });
-      const updatedItems = prevItems.filter((item) => item.ID !== id);
-      // console.log("Panier après suppression : ", updatedItems);
+      // Version robuste qui gère à la fois 'id' et 'ID'
+      const updatedItems = prevItems.filter((item) => 
+        (item.id !== id) && (item.ID !== id)
+      );
+      
+      // Debug optionnel
+      if (updatedItems.length === prevItems.length) {
+        console.warn("Aucun élément supprimé - ID non trouvé", {
+          idRecherché: id,
+          typeId: typeof id,
+          élémentsDansPanier: prevItems.map(i => i.id || i.ID)
+        });
+      }
+      
       return updatedItems;
     });
   };
