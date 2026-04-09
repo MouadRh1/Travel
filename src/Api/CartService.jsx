@@ -40,7 +40,8 @@ export const fetchCartItems = async () => {
       
       const result = await response.json();
       return result;
-    } catch (error) {
+    } 
+    catch (error) {
       console.error("Error processing payment:", error);
       return { status: "error", message: "Payment failed" };
     }
